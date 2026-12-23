@@ -33,5 +33,5 @@ In worms_pharynx_finetuning.py, set root_dir to the project folder.
 Place the base weights for vit_l_lm at Train_With_Vit_l/vit_l.pt. This path is relative to the folder that run the script from.
 Start training from the project folder:
 python worms_pharynx_finetuning.py
-# or, on a SLURM cluster:
+#### or, on a SLURM cluster:
 sbatch start_training.sh
