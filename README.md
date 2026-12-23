@@ -7,3 +7,23 @@ Prepare data: split labelled TIFF stacks into 2D training frames.
 Train: fine-tune the Micro-SAM vit_l_lm model on those frames.
 Run inference: predict a mask for every frame of a recording.
 Analyse: use the masks to extract green and red traces and their ratio (G/R).
+
+# Installation
+
+git clone https://github.com/scholz-lab/RIP-WormVision-SAM.git ~/pharynx
+cd ~/pharynx
+
+conda create -n micro-sam -c conda-forge micro_sam natsort
+conda activate micro-sam
+
+# Usage
+1. Prepare the training data
+
+In Data_Preperation/generate_2d_slice.py, set:
+| Variable | Meaning |
+|---|---|
+| `Exp_name` | Recording name |
+| `input_path_data` | Multi-page TIFF with the images |
+| `input_path_label` | Multi-page TIFF with the labels, in the same frame order (0 = background) |
+| `output_folder_data`, `output_folder_label` | Output folders |
+| `frame_start_range` | Number added to each frame index |
