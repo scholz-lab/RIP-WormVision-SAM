@@ -27,3 +27,11 @@ In Data_Preperation/generate_2d_slice.py, set:
 | `input_path_label` | Multi-page TIFF with the labels, in the same frame order (0 = background) |
 | `output_folder_data`, `output_folder_label` | Output folders |
 | `frame_start_range` | Number added to each frame index |
+
+2. Train the model
+In worms_pharynx_finetuning.py, set root_dir to the project folder.
+Place the base weights for vit_l_lm at Train_With_Vit_l/vit_l.pt. This path is relative to the folder that run the script from.
+Start training from the project folder:
+python worms_pharynx_finetuning.py
+# or, on a SLURM cluster:
+sbatch start_training.sh
